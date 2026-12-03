@@ -40,17 +40,17 @@ public class Car{
         //utworzenie obiektu
         Car myCar = new Car(engineFerrari, gearBoxFerrari, positionFerrari);
         myCar.turnOn();
-        engineFerrari.showRevs();
-        for(int i = 0; i < 1000; i+=200){
-            engineFerrari.increaseRevs(200);
-            engineFerrari.showRevs();
-        }
-
-        clutchFerrari.press();
-        myCar.upShift();
-        System.out.println("aktualny bieg: " + gearBoxFerrari.getCurrentGear());
-        clutchFerrari.release();
-        myCar.turnOff();
+//        engineFerrari.showRevs();
+//        for(int i = 0; i < 1000; i+=200){
+//            engineFerrari.increaseRevs(200);
+//            engineFerrari.showRevs();
+//        }
+//
+//        clutchFerrari.press();
+//        myCar.upShift();
+//        System.out.println("aktualny bieg: " + gearBoxFerrari.getCurrentGear());
+//        clutchFerrari.release();
+//        myCar.turnOff();
 
         myCar.carPosition.moveBy(0.1, 20, new double []{5,6});
     }

@@ -1,5 +1,7 @@
 package agh.po.lab3;
 
+import agh.po.symulator.Position;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -85,5 +87,20 @@ public class CodingBatTest {
         assertEquals(Map.of("m","n"), result2);
         assertEquals(Map.of("m","n", "g", "d", "n", "t"), result3);
         assertEquals(Map.of("g","d","n","t"), result4);
+    }
+
+    @org.junit.Test
+    public void moveBy(){
+        Position position = new Position(2, 2);
+        position.moveBy(0.1, 20, new double []{5,6});
+
+        assertEquals(5.0, position.getX(), 0.0001);
+        assertEquals(6.0, position.getY(), 0.0001);
+
+        position.moveBy(0.1, 20, new double []{-5,-4});
+
+        assertEquals(-5.0, position.getX(), 0.0001);
+        assertEquals(-4.0, position.getY(), 0.0001);
+
     }
 }
