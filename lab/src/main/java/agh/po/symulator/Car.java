@@ -51,8 +51,12 @@ public class Car{
 //        System.out.println("aktualny bieg: " + gearBoxFerrari.getCurrentGear());
 //        clutchFerrari.release();
 //        myCar.turnOff();
+        myCar.carPosition.ShowPosition();
+        Position pozycjaDocelowa =  new Position(3,0);
 
-        myCar.carPosition.moveBy(0.1, 20, new double []{5,6});
+        while(myCar.carPosition.getX() != pozycjaDocelowa.getX() ||  myCar.carPosition.getY() != pozycjaDocelowa.getY()){
+            myCar.carPosition.moveBy(0.1, 10, pozycjaDocelowa);
+        }
     }
 
 }

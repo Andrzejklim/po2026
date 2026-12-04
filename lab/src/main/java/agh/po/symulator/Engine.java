@@ -4,7 +4,11 @@ public class Engine extends Component {
     private int revs;
     private final int maxRevs;
 
-    public void increaseRevs(int increment){
+    public void increaseRevs(){
+        int increment = 100;
+
+        if (this.revs == 0) return;
+
         if (this.revs + increment > this.maxRevs) {
             this.revs = this.maxRevs;
             System.out.printf("Obroty osiagnieto maksymalne");
@@ -13,9 +17,15 @@ public class Engine extends Component {
         }
     }
 
-    public void decreaseRevs(int decrement){
-        if (this.revs - decrement < 0) {
-            this.revs = 0;
+    public void decreaseRevs(){
+        int decrement = 100;
+
+        if (this.revs == 0) {
+            return;
+        }
+
+        if (this.revs - decrement < 800) {
+            this.revs = 800;
             System.out.printf("Osiagnieto wczesniej minimalne obroty, nie da sie wiecej zmniejszyc");
         }else {
             this.revs -= decrement;
@@ -23,7 +33,7 @@ public class Engine extends Component {
     }
 
     public void startEngine(){
-        this.revs = 100;
+        this.revs = 800;
     }
 
     public void stopEngine(){
@@ -35,11 +45,20 @@ public class Engine extends Component {
         System.out.println("Aktualne obroty: " + revs);
     }
 
+    public int getRevs(){
+        return this.revs;
+    }
+
     public Engine(){
-        this(500);
+        this(5000);
     }
 
     public Engine(int maxRevs){
+
+        if (maxRevs < 800) {
+            throw new IllegalArgumentException("Maksymalne obroty muszą wynosić co najmniej 800");
+        }
+
         this.maxRevs = maxRevs;
     }
 }
