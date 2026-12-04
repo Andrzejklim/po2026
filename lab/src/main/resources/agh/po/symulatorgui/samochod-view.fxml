@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml">
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="30"/>
+        <ColumnConstraints percentWidth="70"/>
+    </columnConstraints>
+
+    <rowConstraints>
+        <RowConstraints percentHeight="100"/>
+    </rowConstraints>
+
+    <!-- cala lewa kolumna -->
+    <ScrollPane GridPane.columnIndex="0" fitToWidth="true">
+        <VBox spacing="8">
+
+            <!-- sekcja samochod -->
+            <TitledPane text="Samochód" expanded="true">
+                <content>
+                    <VBox spacing="8">
+
+                        <HBox spacing="6">
+                            <Label text="Model"/>
+                            <TextField fx:id="modelNameId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="Nr rejestracyjny"/>
+                            <TextField fx:id="registrationNumberId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="Waga"/>
+                            <TextField fx:id="weightId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="Prędkość"/>
+                            <TextField fx:id="speedId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Button text="Włącz"/>
+                            <Button text="Wyłącz"/>
+                            <Button text="Button"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+            <!-- koniec sekcji samochod -->
+
+            <!-- sekcja skrzynia biegow -->
+            <TitledPane text="Skrzynia biegów" expanded="false">
+                <content>
+                    <VBox spacing="8">
+                        <HBox spacing="6">
+                            <Label text="nazwa"/>
+                            <TextField fx:id="gearBoxId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="cena"/>
+                            <TextField fx:id="gearBoxPriceId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="waga"/>
+                            <TextField fx:id="gearBoxWeightId" promptText="Wpisz nazwę"/>
+                        </HBox>
+                        <HBox spacing="6">
+                            <Label text="Bieg"/>
+                            <TextField fx:id="gearBoxGearId" promptText="Wpisz nazwę"/>
+                        </HBox>
+                        <HBox spacing="6">
+                            <Button text="Zwiększ bieg"/>
+                            <Button text="Zmniejsz bieg"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+            <!-- koniec sekcji skrzyni biegow -->
+
+            <!-- sekcja silnik -->
+            <TitledPane text="Silnik" expanded="false">
+                <content>
+                    <VBox spacing="8">
+                        <HBox spacing="6">
+                            <Label text="nazwa"/>
+                            <TextField fx:id="engineId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="cena"/>
+                            <TextField fx:id="enginePriceId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="waga"/>
+                            <TextField fx:id="engineWeightId" promptText="Wpisz nazwę"/>
+                        </HBox>
+                        <HBox spacing="6">
+                            <Label text="obroty"/>
+                            <TextField fx:id="engineRevsId" promptText="Wpisz nazwę"/>
+                        </HBox>
+                        <HBox spacing="6">
+                            <Button text="Dodaj gazu"/>
+                            <Button text="Ujmij gazu"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+            <!-- koniec sekcji silnik -->
+
+
+            <!-- sekcja Sprzęgło -->
+            <TitledPane text="Sprzęgło" expanded="false">
+                <content>
+                    <VBox spacing="8">
+                        <HBox spacing="6">
+                            <Label text="nazwa"/>
+                            <TextField fx:id="clutchId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="cena"/>
+                            <TextField fx:id="clutchPriceId" promptText="Wpisz nazwę"/>
+                        </HBox>
+
+                        <HBox spacing="6">
+                            <Label text="waga"/>
+                            <TextField fx:id="clutchWeightId" promptText="Wpisz nazwę"/>
+                        </HBox>
+                        <HBox spacing="6">
+                            <Label text="stan"/>
+                            <TextField fx:id="clutchIsPressedId" promptText="Wpisz nazwę"/>
+                        </HBox>
+                        <HBox spacing="6">
+                            <Button text="Naciśnij"/>
+                            <Button text="Zwolnij"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+            <!-- koniec sekcji sprzęgła -->
+
+        </VBox>
+    </ScrollPane>
+    <!-- koniec calej lewej kolumny -->
+
+    <!-- prawa sekcja kolumny -->
+    <VBox GridPane.columnIndex="1" spacing="8"
+          style="-fx-background-color: lightgreen;">
+
+        <!-- Wybór samochodu i zarządzanie listą -->
+        <HBox spacing="6" alignment="CENTER">
+            <Label text="Samochód:"/>
+            <ComboBox fx:id="carSelectorId" prefWidth="180" promptText="Wybierz samochód"/>
+            <Button fx:id="addCarButtonId" text="Dodaj nowy"/>
+            <Button fx:id="removeCarButtonId" text="Usuń"/>
+        </HBox>
+
+        <!-- Plansza ze swobodnym pozycjonowaniem samochodu -->
+        <Pane fx:id="mapPaneId" VBox.vgrow="ALWAYS" minHeight="0">
+            <Label text="Mapa" layoutX="8" layoutY="0"/>
+            <ImageView fx:id="carImageId" layoutX="8" layoutY="24"
+                       fitWidth="70" fitHeight="70" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@/images/car.jpg"/>
+                </image>
+            </ImageView>
+            <Label fx:id="carLabelId" text="Car" layoutX="8" layoutY="98"/>
+        </Pane>
+    </VBox>
+    <!-- koniec prawej sekcji kolumny -->
+
+</GridPane>
