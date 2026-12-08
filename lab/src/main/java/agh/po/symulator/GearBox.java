@@ -14,23 +14,27 @@ public class GearBox extends Component {
         return this.currentGearRatio;
     }
 
-    public void upShift(){
+    public void upShift() throws Exception {
         // moge zmienic bieg tylko jesli jest wcisniete sprzeglo
         if (clutch.getClutchState()) { // isPressed false || true
             // zmiana biegu o 1
             if (currentGear < numOfGears){
                 currentGear += 1;
             }
+        } else{
+            throw new Exception("Zmiana biegu wymaga wciśniętego sprzęgła");
         }
     }
 
-    public void downShift(){
+    public void downShift() throws Exception{
         // moge zmienic bieg tylko jesli jest wcisniete sprzeglo
         if (clutch.getClutchState()) { // isPressed false || true
             //zmiana biegu
             if (currentGear > 0){
                 currentGear -= 1;
             }
+        } else{
+            throw new Exception("Zmiana biegu wymaga wciśniętego sprzęgła");
         }
     }
 

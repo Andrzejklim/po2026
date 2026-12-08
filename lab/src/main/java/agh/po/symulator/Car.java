@@ -13,11 +13,11 @@ public class Car{
         this.engine.stopEngine();
     }
 
-    public void upShift(){
+    public void upShift() throws Exception {
         gearBox.upShift();
     }
 
-    public void downShift(){
+    public void downShift() throws Exception{
         gearBox.downShift();
     }
 
@@ -40,19 +40,16 @@ public class Car{
         //utworzenie obiektu
         Car myCar = new Car(engineFerrari, gearBoxFerrari, positionFerrari);
         myCar.turnOn();
-//        engineFerrari.showRevs();
-//        for(int i = 0; i < 1000; i+=200){
-//            engineFerrari.increaseRevs(200);
-//            engineFerrari.showRevs();
-//        }
-//
+
 //        clutchFerrari.press();
-//        myCar.upShift();
-//        System.out.println("aktualny bieg: " + gearBoxFerrari.getCurrentGear());
-//        clutchFerrari.release();
-//        myCar.turnOff();
+        try{
+            myCar.upShift();
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+
         myCar.carPosition.ShowPosition();
-        Position pozycjaDocelowa =  new Position(3,0);
+        Position pozycjaDocelowa =  new Position(3,4);
 
         while(myCar.carPosition.getX() != pozycjaDocelowa.getX() ||  myCar.carPosition.getY() != pozycjaDocelowa.getY()){
             myCar.carPosition.moveBy(0.1, 10, pozycjaDocelowa);
