@@ -1,6 +1,7 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -63,16 +64,40 @@ public class SamochodController {
         @FXML private Image carImageId;
         @FXML private Label carLabelId;
     //endregion Prawa kolumna
-
+    
+    //region obiektSamochodu
+    private String model = "Fiat";
+    private String registrationNumber = "KR 12345";
     private Engine engine =  new Engine(5000);
     private Clutch clutch =  new Clutch();
     private GearBox gearBox =  new GearBox(0, clutch);
     private Position position = new Position(0,0);
 
     private Car car = new Car(
+            model,
+            registrationNumber,
             engine,
             gearBox,
             position
     );
+    //endregion obiektsamochodu
+    
+    public void onTurnOnButton(ActionEvent actionEvent) {
+    }
 
+    public void onTurnOffButton(ActionEvent actionEvent) {
+    }
+
+
+    public void onUpShiftButton(ActionEvent actionEvent) {
+    }
+
+    public void onDownShiftButton(ActionEvent actionEvent) {
+    }
+
+    public void onIncreaseRevsButton(ActionEvent actionEvent) {
+    }
+
+    public void onDecreaseRevsButton(ActionEvent actionEvent) {
+    }
 }

@@ -52,8 +52,8 @@
                         </HBox>
 
                         <HBox spacing="6">
-                            <Button text="Włącz" fx:id="turnOnButton"/>
-                            <Button text="Wyłącz" fx:id="turnOffButton"/>
+                            <Button text="Włącz" fx:id="turnOnButton" onAction="#onTurnOnButton"/>
+                            <Button text="Wyłącz" fx:id="turnOffButton" onAction="#onTurnOffButton" />
 
                         </HBox>
                     </VBox>
@@ -84,8 +84,8 @@
                             <TextField fx:id="gearBoxGearId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
-                            <Button text="Zwiększ bieg" fx:id="upShiftButton"/>
-                            <Button text="Zmniejsz bieg" fx:id="downShiftButton" />
+                            <Button text="Zwiększ bieg" fx:id="upShiftButton" onAction="#onUpShiftButton"/>
+                            <Button text="Zmniejsz bieg" fx:id="downShiftButton" onAction="#onDownShiftButton" />
                         </HBox>
                     </VBox>
                 </content>
@@ -115,8 +115,8 @@
                             <TextField fx:id="engineRevsId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
-                            <Button text="Dodaj gazu" fx:id="increaseRevsButton"/>
-                            <Button text="Ujmij gazu" fx:id="decreaseRevsButton" />
+                            <Button text="Dodaj gazu" fx:id="increaseRevsButton" onAction="#onIncreaseRevsButton"/>
+                            <Button text="Ujmij gazu" fx:id="decreaseRevsButton" onAction="#onDecreaseRevsButton" />
                         </HBox>
                     </VBox>
                 </content>

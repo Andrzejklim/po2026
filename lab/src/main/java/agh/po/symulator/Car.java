@@ -4,6 +4,9 @@ public class Car{
     private Engine engine;
     private GearBox gearBox;
     private Position carPosition;
+    private String model;
+    private String registrationNumber;
+
 
     public void turnOn(){
         this.engine.startEngine();
@@ -24,7 +27,9 @@ public class Car{
 
 
 
-    public Car(Engine engine, GearBox gearBox, Position position){
+    public Car(String model, String RegistrationNumber, Engine engine, GearBox gearBox, Position position){
+        this.model = model;
+        this.registrationNumber = RegistrationNumber;
         this.engine = engine;
         this.gearBox = gearBox;
         this.carPosition = position;
@@ -38,7 +43,7 @@ public class Car{
         Position positionFerrari = new Position(0,0);
 
         //utworzenie obiektu
-        Car myCar = new Car(engineFerrari, gearBoxFerrari, positionFerrari);
+        Car myCar = new Car("Ferrari", "12345" ,engineFerrari, gearBoxFerrari, positionFerrari);
         myCar.turnOn();
 
 //        clutchFerrari.press();
