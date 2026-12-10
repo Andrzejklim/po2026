@@ -10,7 +10,8 @@
 
 
 <GridPane xmlns="http://javafx.com/javafx"
-          xmlns:fx="http://javafx.com/fxml">
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="agh.po.symulatorgui.SamochodController">
 
     <columnConstraints>
         <ColumnConstraints percentWidth="30"/>
@@ -21,11 +22,11 @@
         <RowConstraints percentHeight="100"/>
     </rowConstraints>
 
-    <!-- cala lewa kolumna -->
+    <!-- region Lewa kolumna -->
     <ScrollPane GridPane.columnIndex="0" fitToWidth="true">
         <VBox spacing="8">
 
-            <!-- sekcja samochod -->
+            <!-- region Samochód -->
             <TitledPane text="Samochód" expanded="true">
                 <content>
                     <VBox spacing="8">
@@ -51,16 +52,16 @@
                         </HBox>
 
                         <HBox spacing="6">
-                            <Button text="Włącz"/>
-                            <Button text="Wyłącz"/>
-                            <Button text="Button"/>
+                            <Button text="Włącz" fx:id="turnOnButton"/>
+                            <Button text="Wyłącz" fx:id="turnOffButton"/>
+
                         </HBox>
                     </VBox>
                 </content>
             </TitledPane>
-            <!-- koniec sekcji samochod -->
+            <!-- endregion Samochód -->
 
-            <!-- sekcja skrzynia biegow -->
+            <!-- region Skrzynia biegów -->
             <TitledPane text="Skrzynia biegów" expanded="false">
                 <content>
                     <VBox spacing="8">
@@ -83,15 +84,15 @@
                             <TextField fx:id="gearBoxGearId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
-                            <Button text="Zwiększ bieg"/>
-                            <Button text="Zmniejsz bieg"/>
+                            <Button text="Zwiększ bieg" fx:id="upShiftButton"/>
+                            <Button text="Zmniejsz bieg" fx:id="downShiftButton" />
                         </HBox>
                     </VBox>
                 </content>
             </TitledPane>
-            <!-- koniec sekcji skrzyni biegow -->
+            <!-- endregion Skrzynia biegów -->
 
-            <!-- sekcja silnik -->
+            <!-- region Silnik -->
             <TitledPane text="Silnik" expanded="false">
                 <content>
                     <VBox spacing="8">
@@ -114,16 +115,16 @@
                             <TextField fx:id="engineRevsId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
-                            <Button text="Dodaj gazu"/>
-                            <Button text="Ujmij gazu"/>
+                            <Button text="Dodaj gazu" fx:id="increaseRevsButton"/>
+                            <Button text="Ujmij gazu" fx:id="decreaseRevsButton" />
                         </HBox>
                     </VBox>
                 </content>
             </TitledPane>
-            <!-- koniec sekcji silnik -->
+            <!-- endregion Silnik -->
 
 
-            <!-- sekcja Sprzęgło -->
+            <!-- region Sprzęgło -->
             <TitledPane text="Sprzęgło" expanded="false">
                 <content>
                     <VBox spacing="8">
@@ -146,42 +147,44 @@
                             <TextField fx:id="clutchIsPressedId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
-                            <Button text="Naciśnij"/>
-                            <Button text="Zwolnij"/>
+                            <Button text="Naciśnij" fx:id="clutchPressButton"/>
+                            <Button text="Zwolnij" fx:id="clutchReleaseButton" />
                         </HBox>
                     </VBox>
                 </content>
             </TitledPane>
-            <!-- koniec sekcji sprzęgła -->
+            <!-- endregion Sprzęgło -->
 
         </VBox>
     </ScrollPane>
-    <!-- koniec calej lewej kolumny -->
+    <!-- endregion Lewa kolumna -->
 
-    <!-- prawa sekcja kolumny -->
+    <!-- region Prawa kolumna -->
     <VBox GridPane.columnIndex="1" spacing="8"
           style="-fx-background-color: lightgreen;">
 
-        <!-- Wybór samochodu i zarządzanie listą -->
+        <!-- region Wybór samochodu i zarządzanie listą -->
         <HBox spacing="6" alignment="CENTER">
             <Label text="Samochód:"/>
             <ComboBox fx:id="carSelectorId" prefWidth="180" promptText="Wybierz samochód"/>
             <Button fx:id="addCarButtonId" text="Dodaj nowy"/>
             <Button fx:id="removeCarButtonId" text="Usuń"/>
         </HBox>
+        <!-- endregion Wybór samochodu i zarządzanie listą -->
 
-        <!-- Plansza ze swobodnym pozycjonowaniem samochodu -->
+        <!-- region Plansza -->
         <Pane fx:id="mapPaneId" VBox.vgrow="ALWAYS" minHeight="0">
             <Label text="Mapa" layoutX="8" layoutY="0"/>
-            <ImageView fx:id="carImageId" layoutX="8" layoutY="24"
+            <ImageView fx:id="carImageView" layoutX="8" layoutY="24"
                        fitWidth="70" fitHeight="70" preserveRatio="true" smooth="true">
                 <image>
-                    <Image url="@/images/car.jpg"/>
+                    <Image url="@/images/car.jpg" fx:id="carImageId"/>
                 </image>
             </ImageView>
             <Label fx:id="carLabelId" text="Car" layoutX="8" layoutY="98"/>
         </Pane>
+        <!-- endregion Plansza -->
     </VBox>
-    <!-- koniec prawej sekcji kolumny -->
+    <!-- endregion Prawa kolumna -->
 
 </GridPane>
