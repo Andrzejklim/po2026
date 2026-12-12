@@ -1,11 +1,13 @@
 package agh.po.symulator;
 
-public class Car{
+public class Car {
     private Engine engine;
     private GearBox gearBox;
     private Position carPosition;
     private String model;
     private String registrationNumber;
+    private double weight;
+    private double speed = 0;
 
 
     public void turnOn(){
@@ -24,15 +26,49 @@ public class Car{
         gearBox.downShift();
     }
 
+    public void increaceRevs(){
+        this.engine.increaseRevs();
+    }
 
+    public void decreaseRevs(){
+        this.engine.decreaseRevs();
+    }
 
+    public void pressClutch() { this.gearBox.pressClutch(); }
 
-    public Car(String model, String RegistrationNumber, Engine engine, GearBox gearBox, Position position){
+    public void releaseClutch() { this.gearBox.releaseClutch(); }
+
+    public String getModel(){
+        return this.model;
+    }
+
+    public String getRegistrationNumber(){
+        return this.registrationNumber;
+    }
+
+    public double getWeight(){
+        return this.weight;
+    }
+
+    public double getSpeed(){ return this.speed; }
+
+    public GearBox getGearBox(){ return this.gearBox; }
+
+    public Engine getEngine(){ return this.engine; }
+
+    public Clutch getClutch(){
+        return this.gearBox.getClutch();
+    }
+
+    public Position getCarPosition(){ return this.carPosition; }
+
+    public Car(String model, String RegistrationNumber, Engine engine, GearBox gearBox, Position position, double weight){
         this.model = model;
         this.registrationNumber = RegistrationNumber;
         this.engine = engine;
         this.gearBox = gearBox;
         this.carPosition = position;
+        this.weight = weight;
     }
 
     public static void main(String[] args){
@@ -43,7 +79,7 @@ public class Car{
         Position positionFerrari = new Position(0,0);
 
         //utworzenie obiektu
-        Car myCar = new Car("Ferrari", "12345" ,engineFerrari, gearBoxFerrari, positionFerrari);
+        Car myCar = new Car("Ferrari", "12345" ,engineFerrari, gearBoxFerrari, positionFerrari, 500);
         myCar.turnOn();
 
 //        clutchFerrari.press();

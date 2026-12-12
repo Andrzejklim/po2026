@@ -11,6 +11,7 @@ public class GearBoxTest {
         clutch.press();
 
         gearBox.upShift();
+        clutch.release();
 
         assertEquals(1, gearBox.getCurrentGear());
     }
@@ -22,6 +23,8 @@ public class GearBoxTest {
         clutch.press();
 
         gearBox.downShift();
+        clutch.release();
+
 
         assertEquals(2, gearBox.getCurrentGear());
     }
@@ -33,6 +36,7 @@ public class GearBoxTest {
         clutch.press();
 
         gearBox.upShift();
+        clutch.release();
 
         assertEquals(6, gearBox.getCurrentGear());
     }
@@ -44,6 +48,7 @@ public class GearBoxTest {
         clutch.press();
 
         gearBox.downShift();
+        clutch.release();
 
         assertEquals(0, gearBox.getCurrentGear());
     }
@@ -54,6 +59,7 @@ public class GearBoxTest {
         GearBox gearBox = new GearBox(3, clutch);
 
         gearBox.upShift();
+        clutch.release();
     }
 
     @org.junit.Test(expected = Exception.class)
@@ -62,6 +68,7 @@ public class GearBoxTest {
         GearBox gearBox = new GearBox(3, clutch);
 
         gearBox.downShift();
+        clutch.release();
     }
 
 }

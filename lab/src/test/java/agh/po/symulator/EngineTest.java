@@ -45,4 +45,14 @@ public class EngineTest {
         assertEquals(0, engine.getRevs());
     }
 
+    @org.junit.Test
+    public void minRevs() {
+        Engine engine = new Engine(2000);
+        engine.startEngine();
+        engine.increaseRevs();
+        engine.decreaseRevs();
+        engine.decreaseRevs();
+        assertEquals(800, engine.getRevs());
+    }
+
 }

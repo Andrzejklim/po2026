@@ -20,8 +20,23 @@ public class SamochodController {
         @FXML private TextField registrationNumberId;
         @FXML private TextField weightId;
         @FXML private TextField speedId;
+
         @FXML private Button turnOnButton;
         @FXML private Button turnOffButton;
+
+        @FXML
+        private void onTurnOnButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Włącz");
+            car.turnOn();
+            refresh();
+        }
+
+        @FXML
+        private void onTurnOffButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Wyłącz");
+            car.turnOff();
+            refresh();
+        }
         //endregion Samochód
 
         //region Skrzynia biegów
@@ -31,8 +46,29 @@ public class SamochodController {
         @FXML private TextField gearBoxGearId;
         @FXML private Button upShiftButton;
         @FXML private Button downShiftButton;
-        //endregion Skrzynia biegów
 
+        @FXML
+        private void onUpShiftButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Zwiększ bieg");
+            try{
+                car.upShift();
+            } catch (Exception e){
+                System.out.println(e.getMessage());
+            }
+            refresh();
+        }
+
+        @FXML
+        private void onDownShiftButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Zmniejsz bieg");
+            try{
+                car.downShift();
+            } catch (Exception e){
+                System.out.println(e.getMessage());
+            }
+            refresh();
+        }
+        //endregion Skrzynia biegów
 
         //region Silnik
         @FXML private TextField engineId;
@@ -41,6 +77,20 @@ public class SamochodController {
         @FXML private TextField engineRevsId;
         @FXML private Button increaseRevsButton;
         @FXML private Button decreaseRevsButton;
+
+        @FXML
+        private void onIncreaseRevsButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Dodaj gazu");
+            car.increaceRevs();
+            refresh();
+        }
+
+        @FXML
+        private void onDecreaseRevsButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Ujmij gazu");
+            car.decreaseRevs();
+            refresh();
+        }
         //endregion Silnik
 
         //region Sprzęgło
@@ -50,6 +100,20 @@ public class SamochodController {
         @FXML private TextField clutchIsPressedId;
         @FXML private Button clutchPressButton;
         @FXML private Button clutchReleaseButton;
+
+        @FXML
+        private void onClutchPressButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Naciśnij sprzęgło");
+            car.pressClutch();
+            refresh();
+        }
+
+        @FXML
+        private void onClutchReleaseButton(ActionEvent actionEvent) {
+            System.out.println("Kliknięto Zwolnij sprzęgło");
+            car.releaseClutch();
+            refresh();
+        }
         //endregion Sprzęgło
 
     //endregion Lewa kolumna
@@ -63,6 +127,14 @@ public class SamochodController {
         @FXML private ImageView carImageView;
         @FXML private Image carImageId;
         @FXML private Label carLabelId;
+
+        @FXML
+        private void onAddCarButtonId(ActionEvent actionEvent) {
+        }
+
+        @FXML
+        private void onRemoveCarButtonId(ActionEvent actionEvent) {
+        }
     //endregion Prawa kolumna
     
     //region obiektSamochodu
@@ -72,32 +144,63 @@ public class SamochodController {
     private Clutch clutch =  new Clutch();
     private GearBox gearBox =  new GearBox(0, clutch);
     private Position position = new Position(0,0);
+    private double weight = 500;
 
     private Car car = new Car(
             model,
             registrationNumber,
             engine,
             gearBox,
-            position
+            position,
+            weight
     );
     //endregion obiektsamochodu
-    
-    public void onTurnOnButton(ActionEvent actionEvent) {
+
+// region refresh wszyskiego
+    private void refresh(){
+        carImageView.setTranslateX(car.getCarPosition().getX());
+        carImageView.setTranslateY(car.getCarPosition().getY());
+
+        // region refresh samochod
+        modelNameId.setText(car.getModel());
+        registrationNumberId.setText(car.getRegistrationNumber());
+        weightId.setText(String.valueOf(car.getWeight()));
+        speedId.setText(String.valueOf(car.getSpeed()));
+        //endregion refresh samochod
+
+        // region refresh skrzynia biegow
+        gearBoxId.setText(car.getGearBox().getName());
+        gearBoxPriceId.setText(String.valueOf(car.getGearBox().getPrice()));
+        gearBoxWeightId.setText(String.valueOf(car.getGearBox().getWeight()));
+        gearBoxGearId.setText(String.valueOf(car.getGearBox().getCurrentGear()));
+        //endregion refresh skrzynia biegow
+
+        // region refresh silnik
+        engineId.setText(car.getEngine().getName());
+        enginePriceId.setText(String.valueOf(car.getEngine().getPrice()));
+        engineWeightId.setText(String.valueOf(car.getEngine().getWeight()));
+        engineRevsId.setText(String.valueOf(car.getEngine().getRevs()));
+        //endregion refresh silnik
+
+        // region refresh sprzeglo
+        clutchId.setText(car.getClutch().getName());
+        clutchPriceId.setText(String.valueOf(car.getClutch().getPrice()));
+        clutchWeightId.setText(String.valueOf(car.getClutch().getWeight()));
+
+        boolean stanSprzegla = car.getClutch().getClutchState();
+        if  (stanSprzegla) {
+            clutchIsPressedId.setText("Wcisniete");
+        } else{
+            clutchIsPressedId.setText("Nie wcisniety");
+        }
+        //endregion refresh sprzeglo
+
+    }
+// endregion refresh
+
+    @FXML
+    public void initialize() {
+        refresh();
     }
 
-    public void onTurnOffButton(ActionEvent actionEvent) {
-    }
-
-
-    public void onUpShiftButton(ActionEvent actionEvent) {
-    }
-
-    public void onDownShiftButton(ActionEvent actionEvent) {
-    }
-
-    public void onIncreaseRevsButton(ActionEvent actionEvent) {
-    }
-
-    public void onDecreaseRevsButton(ActionEvent actionEvent) {
-    }
 }

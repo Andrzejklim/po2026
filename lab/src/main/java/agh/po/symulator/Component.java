@@ -1,19 +1,19 @@
 package agh.po.symulator;
 
 public class Component {
-    private String manufacter;
-    private String model;
+    private double weight;
+    private String name;
     private double price;
 
-    protected String getProducent(){
-        return this.manufacter;
+    public double getWeight() {
+        return this.weight;
     }
 
-    protected String getModel(){
-        return this.model;
+    public String getName(){
+        return this.name;
     }
 
-    protected double getPrice(){
+    public double getPrice(){
         return price;
     }
 }

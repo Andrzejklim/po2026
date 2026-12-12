@@ -42,5 +42,18 @@ public class GearBox extends Component {
         this.currentGear = currentGear;
         this.clutch = clutch;
     }
+
+    public void pressClutch(){
+        this.clutch.press();
+    }
+
+    public void releaseClutch(){
+        this.clutch.release();
+    }
+
+    public Clutch getClutch(){
+        return this.clutch;
+    }
+
 }
 // V = obroty * przelozenie * stalajakas

@@ -147,8 +147,8 @@
                             <TextField fx:id="clutchIsPressedId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
-                            <Button text="Naciśnij" fx:id="clutchPressButton"/>
-                            <Button text="Zwolnij" fx:id="clutchReleaseButton" />
+                            <Button text="Naciśnij" fx:id="clutchPressButton" onAction="#onClutchPressButton"/>
+                            <Button text="Zwolnij" fx:id="clutchReleaseButton" onAction="#onClutchReleaseButton" />
                         </HBox>
                     </VBox>
                 </content>
@@ -167,8 +167,8 @@
         <HBox spacing="6" alignment="CENTER">
             <Label text="Samochód:"/>
             <ComboBox fx:id="carSelectorId" prefWidth="180" promptText="Wybierz samochód"/>
-            <Button fx:id="addCarButtonId" text="Dodaj nowy"/>
-            <Button fx:id="removeCarButtonId" text="Usuń"/>
+            <Button fx:id="addCarButtonId" text="Dodaj nowy" onAction="#onAddCarButtonId"/>
+            <Button fx:id="removeCarButtonId" text="Usuń" onAction="#onRemoveCarButtonId"/>
         </HBox>
         <!-- endregion Wybór samochodu i zarządzanie listą -->
 
