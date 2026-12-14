@@ -1,18 +1,21 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
 
 public class SamochodController {
+
+    private ObservableList<Car> cars = FXCollections.observableArrayList();
+    private Car car;
+
     //region Lewa kolumna
 
         //region Samochód
@@ -53,7 +56,7 @@ public class SamochodController {
             try{
                 car.upShift();
             } catch (Exception e){
-                System.out.println(e.getMessage());
+                showError(e.getMessage());
             }
             refresh();
         }
@@ -64,7 +67,7 @@ public class SamochodController {
             try{
                 car.downShift();
             } catch (Exception e){
-                System.out.println(e.getMessage());
+                showError(e.getMessage());
             }
             refresh();
         }
@@ -119,7 +122,7 @@ public class SamochodController {
     //endregion Lewa kolumna
 
     //region Prawa kolumna
-        @FXML private ComboBox carSelectorId;
+        @FXML private ComboBox<Car> carSelectorId;
         @FXML private Button addCarButtonId;
         @FXML private Button removeCarButtonId;
 
@@ -134,27 +137,20 @@ public class SamochodController {
 
         @FXML
         private void onRemoveCarButtonId(ActionEvent actionEvent) {
+            if(cars.size() > 1){
+                Car carToRemove = carSelectorId.getValue();
+                int selectedIndex = carSelectorId.getSelectionModel().getSelectedIndex();
+                int nextIndex;
+                if(selectedIndex == 0){
+                    nextIndex = 1;
+                }else{
+                    nextIndex = 0;
+                }
+                carSelectorId.getSelectionModel().select(nextIndex);
+                cars.remove(carToRemove);
+            }
         }
     //endregion Prawa kolumna
-    
-    //region obiektSamochodu
-    private String model = "Fiat";
-    private String registrationNumber = "KR 12345";
-    private Engine engine =  new Engine(5000);
-    private Clutch clutch =  new Clutch();
-    private GearBox gearBox =  new GearBox(0, clutch);
-    private Position position = new Position(0,0);
-    private double weight = 500;
-
-    private Car car = new Car(
-            model,
-            registrationNumber,
-            engine,
-            gearBox,
-            position,
-            weight
-    );
-    //endregion obiektsamochodu
 
 // region refresh wszyskiego
     private void refresh(){
@@ -198,8 +194,44 @@ public class SamochodController {
     }
 // endregion refresh
 
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void createCars() {
+        Clutch fiatClutch = new Clutch();
+        cars.add(new Car(
+                "Fiat", "KR 12345",
+                new Engine(5000),
+                new GearBox(0, fiatClutch),
+                new Position(0, 0),
+                500
+        ));
+
+        Clutch audiClutch = new Clutch();
+        cars.add(new Car(
+                "Audi", "KR 67890",
+                new Engine(7000),
+                new GearBox(0, audiClutch),
+                new Position(100, 50),
+                1400
+        ));
+    }
+
     @FXML
     public void initialize() {
+        createCars();
+        carSelectorId.setItems(cars);
+        carSelectorId.getSelectionModel().selectFirst();
+        car = carSelectorId.getValue();
+        carSelectorId.setOnAction(event -> {
+            car = carSelectorId.getValue();
+            refresh();
+        });
         refresh();
     }
 

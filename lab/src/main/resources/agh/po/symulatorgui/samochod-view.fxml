@@ -33,22 +33,22 @@
 
                         <HBox spacing="6">
                             <Label text="Model"/>
-                            <TextField fx:id="modelNameId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="modelNameId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="Nr rejestracyjny"/>
-                            <TextField fx:id="registrationNumberId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="registrationNumberId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="Waga"/>
-                            <TextField fx:id="weightId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="weightId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="Prędkość"/>
-                            <TextField fx:id="speedId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="speedId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
@@ -67,21 +67,21 @@
                     <VBox spacing="8">
                         <HBox spacing="6">
                             <Label text="nazwa"/>
-                            <TextField fx:id="gearBoxId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="gearBoxId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="cena"/>
-                            <TextField fx:id="gearBoxPriceId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="gearBoxPriceId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="waga"/>
-                            <TextField fx:id="gearBoxWeightId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="gearBoxWeightId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
                             <Label text="Bieg"/>
-                            <TextField fx:id="gearBoxGearId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="gearBoxGearId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
                             <Button text="Zwiększ bieg" fx:id="upShiftButton" onAction="#onUpShiftButton"/>
@@ -98,21 +98,21 @@
                     <VBox spacing="8">
                         <HBox spacing="6">
                             <Label text="nazwa"/>
-                            <TextField fx:id="engineId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="engineId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="cena"/>
-                            <TextField fx:id="enginePriceId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="enginePriceId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="waga"/>
-                            <TextField fx:id="engineWeightId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="engineWeightId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
                             <Label text="obroty"/>
-                            <TextField fx:id="engineRevsId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="engineRevsId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
                             <Button text="Dodaj gazu" fx:id="increaseRevsButton" onAction="#onIncreaseRevsButton"/>
@@ -130,21 +130,21 @@
                     <VBox spacing="8">
                         <HBox spacing="6">
                             <Label text="nazwa"/>
-                            <TextField fx:id="clutchId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="clutchId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="cena"/>
-                            <TextField fx:id="clutchPriceId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="clutchPriceId" promptText="Wpisz nazwę"/>
                         </HBox>
 
                         <HBox spacing="6">
                             <Label text="waga"/>
-                            <TextField fx:id="clutchWeightId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="clutchWeightId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
                             <Label text="stan"/>
-                            <TextField fx:id="clutchIsPressedId" promptText="Wpisz nazwę"/>
+                            <TextField editable="false" fx:id="clutchIsPressedId" promptText="Wpisz nazwę"/>
                         </HBox>
                         <HBox spacing="6">
                             <Button text="Naciśnij" fx:id="clutchPressButton" onAction="#onClutchPressButton"/>

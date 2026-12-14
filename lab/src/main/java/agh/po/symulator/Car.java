@@ -42,6 +42,11 @@ public class Car {
         return this.model;
     }
 
+    @Override
+    public String toString() {
+        return model + " (" + registrationNumber + ")";
+    }
+
     public String getRegistrationNumber(){
         return this.registrationNumber;
     }
