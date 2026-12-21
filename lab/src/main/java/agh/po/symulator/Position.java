@@ -45,6 +45,14 @@ public class Position {
         ShowPosition();
     }
 
+    public boolean isAt(Position dest){
+        if (Math.abs(dest.getX() - this.x) < 0.001 && Math.abs(dest.getY() - this.y) < 0.001){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
     public Position(){
         this(0, 0);
     }

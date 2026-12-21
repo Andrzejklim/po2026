@@ -11,7 +11,7 @@
 
 <GridPane xmlns="http://javafx.com/javafx"
           xmlns:fx="http://javafx.com/fxml"
-          fx:controller="agh.po.symulatorgui.SamochodController">
+          fx:controller="agh.po.symulatorgui.CarController">
 
     <columnConstraints>
         <ColumnConstraints percentWidth="30"/>

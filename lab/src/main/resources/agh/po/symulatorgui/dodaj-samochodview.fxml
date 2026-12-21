@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="agh.po.symulatorgui.AddCarController"
+            prefHeight="240.0" prefWidth="420.0">
+
+    <VBox spacing="16"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <Label text="Dodaj nowy samochód"/>
+
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Model" GridPane.rowIndex="0"/>
+            <TextField fx:id="modelTextField" promptText="Np. Fiat"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Nr rejestracyjny" GridPane.rowIndex="1"/>
+            <TextField fx:id="registrationTextField" promptText="Np. KR 12345"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Silnik" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="engineComboBox" promptText="Wybierz silnik"
+                      maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="confirmButton" text="Zatwierdź" defaultButton="true"/>
+            <Button fx:id="cancelButton" text="Anuluj" cancelButton="true"/>
+        </HBox>
+    </VBox>
+
+</AnchorPane>

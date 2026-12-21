@@ -1,6 +1,9 @@
 package agh.po.symulator;
 
-public class Car {
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Car extends Thread {
     private Engine engine;
     private GearBox gearBox;
     private Position carPosition;
@@ -9,34 +12,85 @@ public class Car {
     private double weight;
     private double speed = 0;
 
+    private volatile Position target;
+
+    //region listenery
+    private final List<CarListener> listeners = new CopyOnWriteArrayList<>();
+
+    public void addListener(CarListener l){
+        listeners.add(l);
+    }
+
+    public void removeListener(CarListener l){listeners.remove(l);}
+
+    private void notifyListeners(){
+        for (CarListener listener : listeners) {
+            listener.update();
+        }
+    }
+    //endregion
+
+    public void driveTo(Position newTarget){
+        this.target = newTarget;
+    }
+
+    @Override
+    public void run() {
+        double dt = 0.1;
+
+        while(true){
+            Position currentTarget = target;
+            if(currentTarget != null && !carPosition.isAt(currentTarget)){
+                carPosition.moveBy(dt, getSpeed(), currentTarget);
+                notifyListeners();
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
+    }
 
     public void turnOn(){
         this.engine.startEngine();
+        notifyListeners();
     }
 
     public void turnOff(){
         this.engine.stopEngine();
+        notifyListeners();
     }
 
     public void upShift() throws Exception {
         gearBox.upShift();
+        notifyListeners();
     }
 
     public void downShift() throws Exception{
         gearBox.downShift();
+        notifyListeners();
     }
 
     public void increaceRevs(){
         this.engine.increaseRevs();
+        notifyListeners();
     }
 
     public void decreaseRevs(){
         this.engine.decreaseRevs();
+        notifyListeners();
     }
 
-    public void pressClutch() { this.gearBox.pressClutch(); }
+    public void pressClutch() {
+        this.gearBox.pressClutch();
+        notifyListeners();
+    }
 
-    public void releaseClutch() { this.gearBox.releaseClutch(); }
+    public void releaseClutch() {
+        this.gearBox.releaseClutch();
+        notifyListeners();
+    }
 
     public String getModel(){
         return this.model;
@@ -55,8 +109,6 @@ public class Car {
         return this.weight;
     }
 
-    public double getSpeed(){ return this.speed; }
-
     public GearBox getGearBox(){ return this.gearBox; }
 
     public Engine getEngine(){ return this.engine; }
@@ -67,6 +119,20 @@ public class Car {
 
     public Position getCarPosition(){ return this.carPosition; }
 
+    public double getSpeed(){
+        boolean engineOff = engine.getRevs() == 0;
+        boolean neutral = gearBox.getCurrentGear() == 0;
+        boolean clutchPressed = getClutch().getClutchState();
+
+        if (engineOff || neutral || clutchPressed) {
+            return 0;
+        }
+
+        return engine.getRevs()
+                * gearBox.getCurrentGearRatio()
+                * 0.01;
+    }
+
     public Car(String model, String RegistrationNumber, Engine engine, GearBox gearBox, Position position, double weight){
         this.model = model;
         this.registrationNumber = RegistrationNumber;
@@ -74,6 +140,9 @@ public class Car {
         this.gearBox = gearBox;
         this.carPosition = position;
         this.weight = weight;
+
+        setDaemon(true);
+        start();
     }
 
     public static void main(String[] args){
@@ -87,18 +156,26 @@ public class Car {
         Car myCar = new Car("Ferrari", "12345" ,engineFerrari, gearBoxFerrari, positionFerrari, 500);
         myCar.turnOn();
 
-//        clutchFerrari.press();
+        clutchFerrari.press();
         try{
             myCar.upShift();
         } catch(Exception e){
             System.out.println(e.getMessage());
         }
+        clutchFerrari.release();
+        myCar.increaceRevs();
+        myCar.increaceRevs();
+        myCar.increaceRevs();
+
 
         myCar.carPosition.ShowPosition();
-        Position pozycjaDocelowa =  new Position(3,4);
+        Position pozycjaDocelowa =  new Position(10,5);
 
-        while(myCar.carPosition.getX() != pozycjaDocelowa.getX() ||  myCar.carPosition.getY() != pozycjaDocelowa.getY()){
-            myCar.carPosition.moveBy(0.1, 10, pozycjaDocelowa);
+        myCar.driveTo(pozycjaDocelowa);
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 

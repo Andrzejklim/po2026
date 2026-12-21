@@ -10,10 +10,6 @@ public class GearBox extends Component {
         return this.currentGear;
     }
 
-    public int getCurrentGearRatio(){
-        return this.currentGearRatio;
-    }
-
     public void upShift() throws Exception {
         // moge zmienic bieg tylko jesli jest wcisniete sprzeglo
         if (clutch.getClutchState()) { // isPressed false || true
@@ -53,6 +49,18 @@ public class GearBox extends Component {
 
     public Clutch getClutch(){
         return this.clutch;
+    }
+
+    public double getCurrentGearRatio(){
+        return switch(currentGear){
+            case 1 -> 0.5;
+            case 2 -> 0.8;
+            case 3 -> 1.1;
+            case 4 -> 1.4;
+            case 5 -> 1.7;
+            case 6 -> 2.0;
+            default -> 0.0; // luz
+        };
     }
 
 }

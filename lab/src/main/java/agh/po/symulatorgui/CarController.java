@@ -1,6 +1,7 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -9,12 +10,17 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.application.Platform;
 
-
-public class SamochodController {
+public class CarController implements CarListener {
 
     private ObservableList<Car> cars = FXCollections.observableArrayList();
     private Car car;
+
+    @Override
+    public void update() {
+        Platform.runLater(() -> refresh());
+    }
 
     //region Lewa kolumna
 
@@ -31,14 +37,12 @@ public class SamochodController {
         private void onTurnOnButton(ActionEvent actionEvent) {
             System.out.println("Kliknięto Włącz");
             car.turnOn();
-            refresh();
         }
 
         @FXML
         private void onTurnOffButton(ActionEvent actionEvent) {
             System.out.println("Kliknięto Wyłącz");
             car.turnOff();
-            refresh();
         }
         //endregion Samochód
 
@@ -58,7 +62,6 @@ public class SamochodController {
             } catch (Exception e){
                 showError(e.getMessage());
             }
-            refresh();
         }
 
         @FXML
@@ -69,7 +72,6 @@ public class SamochodController {
             } catch (Exception e){
                 showError(e.getMessage());
             }
-            refresh();
         }
         //endregion Skrzynia biegów
 
@@ -85,14 +87,12 @@ public class SamochodController {
         private void onIncreaseRevsButton(ActionEvent actionEvent) {
             System.out.println("Kliknięto Dodaj gazu");
             car.increaceRevs();
-            refresh();
         }
 
         @FXML
         private void onDecreaseRevsButton(ActionEvent actionEvent) {
             System.out.println("Kliknięto Ujmij gazu");
             car.decreaseRevs();
-            refresh();
         }
         //endregion Silnik
 
@@ -108,14 +108,12 @@ public class SamochodController {
         private void onClutchPressButton(ActionEvent actionEvent) {
             System.out.println("Kliknięto Naciśnij sprzęgło");
             car.pressClutch();
-            refresh();
         }
 
         @FXML
         private void onClutchReleaseButton(ActionEvent actionEvent) {
             System.out.println("Kliknięto Zwolnij sprzęgło");
             car.releaseClutch();
-            refresh();
         }
         //endregion Sprzęgło
 
@@ -222,17 +220,37 @@ public class SamochodController {
         ));
     }
 
+    private void setActiveCar(Car newCar){
+            if( car != null){
+                car.removeListener(this);
+            }
+
+            car = newCar;
+            if( car != null){
+                car.addListener(this);
+            }
+            refresh();
+    }
+
+
     @FXML
     public void initialize() {
         createCars();
         carSelectorId.setItems(cars);
         carSelectorId.getSelectionModel().selectFirst();
-        car = carSelectorId.getValue();
+        setActiveCar(carSelectorId.getValue());
+
         carSelectorId.setOnAction(event -> {
-            car = carSelectorId.getValue();
-            refresh();
+            setActiveCar(carSelectorId.getValue());
         });
+
+        mapPaneId.setOnMouseClicked(event -> {
+            Position target = new Position(event.getX(), event.getY());
+            car.driveTo(target);
+        });
+
         refresh();
+
     }
 
 }
