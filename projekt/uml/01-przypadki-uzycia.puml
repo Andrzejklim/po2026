@@ -12,6 +12,23 @@ rectangle "Dispatch112" {
         usecase "Sprawdź status zgłoszenia" as UC3
         usecase "Uzupełnij zgłoszenie" as UC4
         usecase "Wyświetl własne zgłoszenia" as UC5
+
+        note right of UC2
+            Zgłoszenie od razu trafia do wspólnego
+            rejestru ze statusem NOWE.
+        end note
+
+        note right of UC3
+            Przy odrzuconym zgłoszeniu zgłaszający
+            widzi również powód odrzucenia.
+        end note
+
+        note right of UC4
+            Zgłaszający może dopisywać informacje do czasu
+            zakończenia lub odrzucenia zgłoszenia.
+            Każdy wpis ma datę i godzinę.
+            Pierwotna treść pozostaje bez zmian.
+        end note
     }
 
     rectangle "Obsługa dyspozytorska" {
@@ -21,6 +38,38 @@ rectangle "Dispatch112" {
         usecase "Sprawdź dostępność jednostek" as UC9
         usecase "Aktualizuj status akcji" as UC10
         usecase "Zakończ zgłoszenie" as UC11
+        usecase "Odrzuć zgłoszenie" as UC16
+
+        note right of UC7
+            Dyspozytor może zmieniać priorytet,
+            dopóki zgłoszenie jest otwarte.
+        end note
+
+        note right of UC8
+            Zgłoszenie musi mieć nadany priorytet
+            przed przydzieleniem jednostki.
+        end note
+
+        note right of UC16
+            Odrzucić można tylko zgłoszenie o statusie NOWE.
+            Dyspozytor musi podać powód odrzucenia.
+        end note
+    }
+
+    rectangle "Zarządzanie jednostkami" {
+        usecase "Przeglądaj jednostki" as UC13
+        usecase "Zmień dostępność jednostki" as UC14
+        usecase "Zwolnij jednostkę z akcji" as UC15
+
+        note right of UC14
+            Dyspozytor zmienia stan między DOSTĘPNA a NIEDOSTĘPNA.
+            Przydzielona jednostka ma stan ZAJĘTA.
+        end note
+
+        note right of UC15
+            Po zwolnieniu ostatniej jednostki zgłoszenie pozostaje otwarte.
+            Zamyka je dyspozytor w UC11.
+        end note
     }
 
     rectangle "Uwierzytelnianie" {
@@ -43,6 +92,10 @@ Dyspozytor --> UC8
 Dyspozytor --> UC10
 Dyspozytor --> UC11
 Dyspozytor --> UC12
+Dyspozytor --> UC13
+Dyspozytor --> UC14
+Dyspozytor --> UC15
+Dyspozytor --> UC16
 
 UC8 .> UC9 : <<include>>
 
