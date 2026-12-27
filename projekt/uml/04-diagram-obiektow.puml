@@ -1,0 +1,97 @@
+@startuml
+title Dispatch112 • Dwa zgłoszenia i jedna karetka\n<size:13>Stan modelu 27 grudnia 2026 r. o 13:30</size>
+
+' Przykładowe dane fikcyjne. Pokazano tylko fragment modelu dotyczący przydziałów.
+' Wszystkie czasy dotyczą tego samego dnia. Pominięto datę w polach LocalDateTime.
+' Nazwy w polu jednostki wskazują te same obiekty, do których prowadzą strzałki z przydziałów.
+skinparam shadowing false
+skinparam nodesep 42
+skinparam ranksep 48
+skinparam ArrowColor #36546B
+skinparam ObjectBorderColor #36546B
+skinparam ObjectBackgroundColor #FFFFFF
+
+object "system : SystemDyspozytorski" as system #E1EFF6 {
+    zgloszenia = [z101, z102]
+    jednostki = [p01, k01]
+}
+
+object "z101 : Zgloszenie" as z101 #E1EFF6 {
+    id = 101
+    czasUtworzenia = 12:25
+    idZglaszajacego = 7
+    status = NA_MIEJSCU
+    priorytet = WYSOKI
+}
+
+object "z102 : Zgloszenie" as z102 #E1EFF6 {
+    id = 102
+    czasUtworzenia = 13:18
+    idZglaszajacego = 8
+    status = W_REALIZACJI
+    priorytet = KRYTYCZNY
+}
+
+object "d101 : DaneZgloszenia" as d101 {
+    adres = "ul. Lipowa 5"
+    rodzaj = WYPADEK_DROGOWY
+    opis = "Zderzenie dwóch aut"
+    ranni = TAK
+    liczbaPoszkodowanych = 1
+}
+
+object "d102 : DaneZgloszenia" as d102 {
+    adres = "ul. Polna 12"
+    rodzaj = ZAGROZENIE_ZDROWIA_LUB_ZYCIA
+    opis = "Osoba straciła przytomność"
+    ranni = NIE_WIADOMO
+    liczbaPoszkodowanych = 1
+}
+
+object "patrol : Przydzial" as patrol #E0F4EA {
+    czasPrzydzielenia = 12:32
+    czasZwolnienia = null
+}
+
+object "pierwszyWyjazd : Przydzial" as pierwszyWyjazd #EFF1F4 {
+    czasPrzydzielenia = 12:30
+    czasZwolnienia = 13:15
+}
+
+object "drugiWyjazd : Przydzial" as drugiWyjazd #E0F4EA {
+    czasPrzydzielenia = 13:20
+    czasZwolnienia = null
+}
+
+object "p01 : JednostkaRatunkowa" as p01 #FFF3D6 {
+    id = 1
+    oznaczenie = "P01"
+    typ = RADIOWOZ
+    stan = ZAJETA
+}
+
+object "k01 : JednostkaRatunkowa" as k01 #FFF3D6 {
+    id = 2
+    oznaczenie = "K01"
+    typ = KARETKA
+    stan = ZAJETA
+}
+
+system --> z101
+system --> z102
+z101 *-left- d101
+z102 *-right- d102
+
+z101 *-- patrol
+z101 *-- pierwszyWyjazd
+z102 *-- drugiWyjazd
+
+patrol --> p01 : jednostka
+pierwszyWyjazd --> k01 : jednostka
+drugiWyjazd --> k01 : jednostka
+
+legend bottom
+    <back:#E0F4EA> Aktywny przydział </back>   czasZwolnienia = null        <back:#EFF1F4> Zakończony przydział </back>   zapisano czas zwolnienia
+    O 13:15 dyspozytor zwolnił K01 ze zgłoszenia 101. O 13:20 przydzielił tę samą karetkę do zgłoszenia 102.
+endlegend
+@enduml
