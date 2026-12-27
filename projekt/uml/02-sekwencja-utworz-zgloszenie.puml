@@ -5,6 +5,7 @@ hide footbox
 actor "Osoba zgłaszająca" as Zglaszajacy
 participant ":KontrolerZgloszen" as Kontroler
 participant ":SystemDyspozytorski" as System
+participant "zalogowany : Uzytkownik" as Konto
 
 note over Zglaszajacy, Kontroler
     Osoba zgłaszająca jest zalogowana.
@@ -27,8 +28,9 @@ end note
 
 Zglaszajacy -> Kontroler : wyslijZgloszenie(dane)
 activate Kontroler
-Kontroler -> System : utworzZgloszenie(idZglaszajacego, dane)
+Kontroler -> System : utworzZgloszenie(dane)
 activate System
+System -> Konto : idZglaszajacego = pobierzId()
 System -> System : sprawdzPoprawnoscDanych(dane)
 
 alt dane poprawne
@@ -50,7 +52,7 @@ alt dane poprawne
     System --> Kontroler : id
     Kontroler --> Zglaszajacy : Potwierdzenie z numerem zgłoszenia
 else dane niepoprawne
-    System --> Kontroler : Lista błędów
+    System --> Kontroler : <<exception>> ValidationException(bledy)
     Kontroler --> Zglaszajacy : Formularz ze wskazaniem błędnych pól
     note over Zglaszajacy, Kontroler
         Zgłoszenie nie powstaje. Zgłaszający może

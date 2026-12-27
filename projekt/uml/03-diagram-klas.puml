@@ -43,12 +43,23 @@ package "Prezentacja • JavaFX" as Widoki #F0F7F5 {
 }
 
 package "Model • Dispatch112" as Model #F8FAFC {
+    class RuntimeException <<Java>>
+    class ValidationException {
+        - bledy: List<String>
+        + ValidationException(bledy: List<String>)
+        + pobierzBledy(): List<String>
+    }
+
+    class DispatchException {
+        + DispatchException(powod: String)
+    }
+
     interface Obserwator {
         + odswiez(): void
     }
 
     ' UC1 i UC12 dotyczą jedynej aktywnej sesji w aplikacji.
-    ' UC2 weryfikuje idZglaszajacego na podstawie sesji. UC3 i UC5 korzystają z listy widocznych zgłoszeń.
+    ' UC2 pobiera ID zgłaszającego z bieżącej sesji. UC3 i UC5 korzystają z listy widocznych zgłoszeń.
     ' UC2 i UC8 zwracają wynik w razie sukcesu. W razie odmowy kontroler otrzymuje przyczyny błędu.
     ' UC6 i UC13 udostępniają dyspozytorowi wszystkie zgłoszenia i jednostki.
     class SystemDyspozytorski {
@@ -64,7 +75,7 @@ package "Model • Dispatch112" as Model #F8FAFC {
         + usunObserwatora(o: Obserwator): void
         - powiadomObserwatorow(): void
         -- Zgłoszenia --
-        + utworzZgloszenie(idZglaszajacego: long, dane: DaneZgloszenia): long
+        + utworzZgloszenie(dane: DaneZgloszenia): long
         + pobierzWidoczneZgloszenia(): List<Zgloszenie>
         + uzupelnijZgloszenie(id: long, tresc: String): void
         + nadajPriorytet(id: long, priorytet: Priorytet): void
@@ -73,10 +84,12 @@ package "Model • Dispatch112" as Model #F8FAFC {
         + odrzucZgloszenie(id: long, powod: String): void
         -- Jednostki --
         + pobierzJednostki(): List<JednostkaRatunkowa>
-        + przydzielJednostke(zgloszenie: Zgloszenie, jednostka: JednostkaRatunkowa): List<JednostkaRatunkowa>
+        + przydzielJednostke(idZgloszenia: long, idJednostki: long): List<JednostkaRatunkowa>
         + zwolnijJednostke(idZgloszenia: long, idJednostki: long): void
         + zmienDostepnosc(idJednostki: long, dostepna: boolean): void
         -- Operacje pomocnicze --
+        - znajdzZgloszenie(idZgloszenia: long): Zgloszenie [0..1]
+        - znajdzJednostke(idJednostki: long): JednostkaRatunkowa [0..1]
         - sprawdzPoprawnoscDanych(dane: DaneZgloszenia): List<String>
         - wygenerujUnikalneId(): long
         - pobierzCzasUtworzenia(): LocalDateTime
@@ -168,17 +181,23 @@ package "Model • Dispatch112" as Model #F8FAFC {
         Zgłaszający widzi tylko własne zgłoszenia.
         Dyspozytor widzi wszystkie i zarządza jednostkami.
         System sprawdza uprawnienia przed każdą operacją.
+        UC2 pobiera ID autora z zalogowanego konta.
+        UC8 wyszukuje zgłoszenie i jednostkę według ID.
         Po udanej zmianie powiadamia aktywny panel.
         Przy wylogowaniu panel przestaje obserwować model.
     end note
 
     note right of Zgloszenie
         UC8 wymaga otwartego zgłoszenia z priorytetem
-        oraz dostępnej jednostki (UC9).
-        Pierwszy przydział zmienia NOWE na W_REALIZACJI.
+        oraz dostępnej jednostki. Tylko pierwszy przydział
+        zmienia status z NOWE na W_REALIZACJI.
+        UC10 zmienia W_REALIZACJI na NA_MIEJSCU.
         Jednostka ma najwyżej jeden aktywny przydział.
-        UC15 kończy wybrany przydział i zwalnia jednostkę.
-        UC11 zwalnia wszystkie pozostałe i zamyka zgłoszenie.
+        UC15 zwalnia jednostkę bez zmiany statusu zgłoszenia.
+        UC11 zamyka zgłoszenie w stanie W_REALIZACJI lub NA_MIEJSCU
+        i zwalnia jednostki z aktywnych przydziałów tej akcji.
+        UC16 wymaga statusu NOWE i powodu odrzucenia.
+        ZAKONCZONE i ODRZUCONE są stanami końcowymi.
     end note
 
 }
@@ -233,6 +252,10 @@ KontrolerZgloszen --> "1" SystemDyspozytorski
 KontrolerDyspozytora --> "1" SystemDyspozytorski
 KontrolerZgloszen ..|> Obserwator
 KontrolerDyspozytora ..|> Obserwator
+RuntimeException <|-- ValidationException
+RuntimeException <|-- DispatchException
+SystemDyspozytorski ..> ValidationException : błędy danych
+SystemDyspozytorski ..> DispatchException : odmowa operacji
 SystemDyspozytorski "1" --> "0..*" Obserwator : powiadamia
 SystemDyspozytorski "1" -left-> "1" RejestrUzytkownikow
 RejestrUzytkownikow "1" --> "0..*" Uzytkownik

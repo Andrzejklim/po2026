@@ -11,14 +11,22 @@ participant "jednostka : JednostkaRatunkowa" as Jednostka
 note over Dyspozytor, Kontroler
     Zalogowany dyspozytor wybiera zgłoszenie
     i sam decyduje, jaki typ jednostki wysłać.
+    Kontroler przekazuje do modelu tylko ich identyfikatory.
 end note
 
 Dyspozytor -> Kontroler : wybierzZgloszenie(zgloszenie)
 Dyspozytor -> Kontroler : wybierzJednostke(jednostka)
 Dyspozytor -> Kontroler : zatwierdzPrzydzial()
 activate Kontroler
-Kontroler -> System : przydzielJednostke(zgloszenie, jednostka)
+Kontroler -> System : przydzielJednostke(idZgloszenia, idJednostki)
 activate System
+System -> System : zgloszenie = znajdzZgloszenie(idZgloszenia)
+System -> System : jednostka = znajdzJednostke(idJednostki)
+
+break brak zgłoszenia lub jednostki w rejestrze
+    System --> Kontroler : <<exception>> DispatchException(powod)
+    Kontroler --> Dyspozytor : Nie odnaleziono wybranych danych
+end
 
 System -> Zgloszenie : czyOtwarte()
 Zgloszenie --> System : otwarte
@@ -68,7 +76,7 @@ else co najmniej jeden warunek niespełniony
         albo jednostka ma stan ZAJĘTA lub NIEDOSTĘPNA.
         Przydział nie powstaje. Stan zgłoszenia i jednostki pozostaje bez zmian.
     end note
-    System --> Kontroler : Powód odmowy
+    System --> Kontroler : <<exception>> DispatchException(powod)
     Kontroler --> Dyspozytor : Komunikat z powodem odmowy
 end
 

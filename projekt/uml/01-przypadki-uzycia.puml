@@ -43,16 +43,32 @@ rectangle "Dispatch112" {
         note right of UC7
             Dyspozytor może zmieniać priorytet,
             dopóki zgłoszenie jest otwarte.
+            Zmiana priorytetu nie zmienia statusu.
         end note
 
         note right of UC8
-            Zgłoszenie musi mieć nadany priorytet
-            przed przydzieleniem jednostki.
+            Zgłoszenie musi być otwarte i mieć nadany priorytet.
+            Pierwszy przydział zmienia NOWE na W_REALIZACJI.
+            Kolejne przydziały zachowują status.
+        end note
+
+        note right of UC10
+            Potwierdzenie przybycia zmienia status
+            z W_REALIZACJI na NA_MIEJSCU.
+            Oznacza to rozpoczęcie działań na miejscu.
+        end note
+
+        note right of UC11
+            Dyspozytor może zakończyć zgłoszenie o statusie
+            W_REALIZACJI lub NA_MIEJSCU. System zwalnia
+            tylko jednostki z aktywnych przydziałów tego zgłoszenia.
+            Zgłoszenie otrzymuje końcowy status ZAKONCZONE.
         end note
 
         note right of UC16
             Odrzucić można tylko zgłoszenie o statusie NOWE.
             Dyspozytor musi podać powód odrzucenia.
+            Zgłoszenie otrzymuje końcowy status ODRZUCONE.
         end note
     }
 
@@ -68,7 +84,7 @@ rectangle "Dispatch112" {
 
         note right of UC15
             Po zwolnieniu ostatniej jednostki zgłoszenie pozostaje otwarte.
-            Zamyka je dyspozytor w UC11.
+            Status się nie zmienia. Zgłoszenie zamyka dyspozytor w UC11.
         end note
     }
 
