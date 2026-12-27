@@ -1,0 +1,63 @@
+@startuml
+title UC2 – Utwórz zgłoszenie
+hide footbox
+
+actor "Osoba zgłaszająca" as Zglaszajacy
+participant ":KontrolerZgloszen" as Kontroler
+participant ":SystemDyspozytorski" as System
+
+note over Zglaszajacy, Kontroler
+    Osoba zgłaszająca jest zalogowana.
+    Imię, nazwisko i identyfikator pochodzą z jej konta.
+end note
+
+Zglaszajacy -> Kontroler : otworzFormularz()
+activate Kontroler
+Kontroler --> Zglaszajacy : Formularz z danymi zgłaszającego
+deactivate Kontroler
+
+note over Zglaszajacy, Kontroler
+    Zgłaszający podaje adres i opis zdarzenia.
+    Wybiera jeden z sześciu rodzajów zdarzeń
+    (wypadek drogowy, pożar, zagrożenie zdrowia lub życia,
+    przestępstwo, zagrożenie techniczne lub inne).
+    Na pytanie „Czy są ranni?” odpowiada „tak”, „nie” lub „nie wiadomo”.
+    Może podać liczbę poszkodowanych i dopisać szczegóły w opisie.
+end note
+
+Zglaszajacy -> Kontroler : wyslijZgloszenie(dane)
+activate Kontroler
+Kontroler -> System : utworzZgloszenie(idZglaszajacego, dane)
+activate System
+System -> System : sprawdzPoprawnoscDanych(dane)
+
+alt dane poprawne
+    System -> System : wygenerujUnikalneId()
+    System -> System : pobierzCzasUtworzenia()
+
+    create participant "zgloszenie : Zgloszenie" as Zgloszenie
+    System -> Zgloszenie : Zgloszenie(id, czasUtworzenia,\nidZglaszajacego, dane)
+    note right of Zgloszenie
+        Status = NOWE
+        Priorytet = NIEUSTALONY
+    end note
+
+    System -> System : dodajZgloszenie(zgloszenie)
+    note right of System
+        Wspólny rejestr zawiera nowe zgłoszenie.
+        Ta sama osoba może zgłosić kolejne zdarzenie.
+    end note
+    System --> Kontroler : id
+    Kontroler --> Zglaszajacy : Potwierdzenie z numerem zgłoszenia
+else dane niepoprawne
+    System --> Kontroler : Lista błędów
+    Kontroler --> Zglaszajacy : Formularz ze wskazaniem błędnych pól
+    note over Zglaszajacy, Kontroler
+        Zgłoszenie nie powstaje. Zgłaszający może
+        poprawić dane i ponownie wysłać formularz.
+    end note
+end
+
+deactivate System
+deactivate Kontroler
+@enduml
