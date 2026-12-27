@@ -1,0 +1,77 @@
+@startuml
+title UC8 – Przydziel jednostkę
+hide footbox
+
+actor "Dyspozytor" as Dyspozytor
+participant ":KontrolerDyspozytora" as Kontroler
+participant ":SystemDyspozytorski" as System
+participant "zgloszenie : Zgloszenie" as Zgloszenie
+participant "jednostka : JednostkaRatunkowa" as Jednostka
+
+note over Dyspozytor, Kontroler
+    Zalogowany dyspozytor wybiera zgłoszenie
+    i sam decyduje, jaki typ jednostki wysłać.
+end note
+
+Dyspozytor -> Kontroler : wybierzZgloszenie(zgloszenie)
+Dyspozytor -> Kontroler : wybierzJednostke(jednostka)
+Dyspozytor -> Kontroler : zatwierdzPrzydzial()
+activate Kontroler
+Kontroler -> System : przydzielJednostke(zgloszenie, jednostka)
+activate System
+
+System -> Zgloszenie : czyOtwarte()
+Zgloszenie --> System : otwarte
+System -> Zgloszenie : czyMaPriorytet()
+Zgloszenie --> System : maPriorytet
+
+group UC9 – Sprawdź dostępność jednostek
+    System -> Jednostka : pobierzStan()
+    Jednostka --> System : stan
+end
+
+alt zgłoszenie otwarte, priorytet nadany i jednostka DOSTĘPNA
+    group Zapis przydziału jako jedna operacja
+        System -> System : czasPrzydzielenia = pobierzCzasUtworzenia()
+
+        create participant "przydzial : Przydzial" as Przydzial
+        System -> Przydzial : Przydzial(jednostka, czasPrzydzielenia)
+        note over Przydzial
+            Brak czasu zwolnienia oznacza,
+            że przydział jest aktywny.
+        end note
+
+        System -> Zgloszenie : dodajPrzydzial(przydzial)
+        note right of Zgloszenie
+            Pierwszy przydział zmienia status
+            z NOWE na W_REALIZACJI.
+            Kolejne zachowują bieżący status.
+        end note
+        System -> Jednostka : oznaczJakoZajeta()
+    end
+    note over Zgloszenie, Jednostka
+        Jednostka ma jeden aktywny przydział i stan ZAJĘTA.
+        Zgłoszenie zachowuje wcześniejsze przydziały.
+        Można przydzielić kolejną jednostkę tego samego typu.
+    end note
+    System -> Zgloszenie : pobierzAktywneJednostki()
+    note right of Zgloszenie
+        Lista obejmuje tylko jednostki z przydziałów
+        bez wpisanego czasu zwolnienia.
+    end note
+    Zgloszenie --> System : Lista aktywnych jednostek
+    System --> Kontroler : Lista aktywnych jednostek
+    Kontroler --> Dyspozytor : Potwierdzenie i aktualna lista jednostek
+else co najmniej jeden warunek niespełniony
+    note over System, Jednostka
+        Zgłoszenie jest zakończone lub odrzucone, brakuje priorytetu
+        albo jednostka ma stan ZAJĘTA lub NIEDOSTĘPNA.
+        Przydział nie powstaje. Stan zgłoszenia i jednostki pozostaje bez zmian.
+    end note
+    System --> Kontroler : Powód odmowy
+    Kontroler --> Dyspozytor : Komunikat z powodem odmowy
+end
+
+deactivate System
+deactivate Kontroler
+@enduml
