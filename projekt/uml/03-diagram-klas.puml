@@ -1,0 +1,259 @@
+@startuml
+title Dispatch112 • Diagram klas
+' Widoczność: + publiczna, - prywatna, ~ pakietowa. [0..1] oznacza wartość opcjonalną.
+' Pominięto proste metody odczytu pól, których nie używają diagramy sekwencji.
+hide empty members
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 78
+skinparam ranksep 65
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #36546B
+    HeaderBackgroundColor #E1EFF6
+}
+skinparam ArrowColor #36546B
+
+package "Prezentacja • JavaFX" as Widoki #F0F7F5 {
+    class KontrolerLogowania {
+        - system: SystemDyspozytorski
+        + zaloguj(login: String, haslo: String): void
+        + wyloguj(): void
+    }
+
+    class KontrolerZgloszen {
+        - system: SystemDyspozytorski
+        + otworzFormularz(): void
+        + wyslijZgloszenie(dane: DaneZgloszenia): void
+        + pokazStatus(id: long): void
+        + uzupelnij(id: long, tresc: String): void
+        + odswiez(): void
+    }
+
+    class KontrolerDyspozytora {
+        - system: SystemDyspozytorski
+        - zgloszenie: Zgloszenie [0..1]
+        - jednostka: JednostkaRatunkowa [0..1]
+        + wybierzZgloszenie(zgloszenie: Zgloszenie): void
+        + wybierzJednostke(jednostka: JednostkaRatunkowa): void
+        + zatwierdzPrzydzial(): void
+        + odswiez(): void
+    }
+}
+
+package "Model • Dispatch112" as Model #F8FAFC {
+    interface Obserwator {
+        + odswiez(): void
+    }
+
+    ' UC1 i UC12 dotyczą jedynej aktywnej sesji w aplikacji.
+    ' UC2 weryfikuje idZglaszajacego na podstawie sesji. UC3 i UC5 korzystają z listy widocznych zgłoszeń.
+    ' UC2 i UC8 zwracają wynik w razie sukcesu. W razie odmowy kontroler otrzymuje przyczyny błędu.
+    ' UC6 i UC13 udostępniają dyspozytorowi wszystkie zgłoszenia i jednostki.
+    class SystemDyspozytorski {
+        - rejestr: RejestrUzytkownikow
+        - zalogowany: Uzytkownik [0..1]
+        - zgloszenia: List<Zgloszenie>
+        - jednostki: List<JednostkaRatunkowa>
+        - obserwatorzy: List<Obserwator>
+        -- Konto i panele --
+        + zaloguj(login: String, haslo: String): Uzytkownik
+        + wyloguj(): void
+        + dodajObserwatora(o: Obserwator): void
+        + usunObserwatora(o: Obserwator): void
+        - powiadomObserwatorow(): void
+        -- Zgłoszenia --
+        + utworzZgloszenie(idZglaszajacego: long, dane: DaneZgloszenia): long
+        + pobierzWidoczneZgloszenia(): List<Zgloszenie>
+        + uzupelnijZgloszenie(id: long, tresc: String): void
+        + nadajPriorytet(id: long, priorytet: Priorytet): void
+        + potwierdzPrzybycie(id: long): void
+        + zakonczZgloszenie(id: long): void
+        + odrzucZgloszenie(id: long, powod: String): void
+        -- Jednostki --
+        + pobierzJednostki(): List<JednostkaRatunkowa>
+        + przydzielJednostke(zgloszenie: Zgloszenie, jednostka: JednostkaRatunkowa): List<JednostkaRatunkowa>
+        + zwolnijJednostke(idZgloszenia: long, idJednostki: long): void
+        + zmienDostepnosc(idJednostki: long, dostepna: boolean): void
+        -- Operacje pomocnicze --
+        - sprawdzPoprawnoscDanych(dane: DaneZgloszenia): List<String>
+        - wygenerujUnikalneId(): long
+        - pobierzCzasUtworzenia(): LocalDateTime
+        - dodajZgloszenie(zgloszenie: Zgloszenie): void
+    }
+
+    class RejestrUzytkownikow {
+        - konta: List<Uzytkownik>
+        + uwierzytelnij(login: String, haslo: String): Uzytkownik
+    }
+
+    class Uzytkownik {
+        - id: long
+        - imie: String
+        - nazwisko: String
+        - login: String
+        - skrotHasla: String
+        - rola: Rola
+        + pobierzId(): long
+        + pobierzRole(): Rola
+        ~ sprawdzHaslo(haslo: String): boolean
+    }
+
+    ' UC4 zachowuje pierwotne dane. UC4 i UC7 wymagają otwartego zgłoszenia.
+    ' UC10 zmienia W_REALIZACJI na NA_MIEJSCU. UC16 wymaga statusu NOWE i powodu.
+    class Zgloszenie {
+        - id: long
+        - czasUtworzenia: LocalDateTime
+        - idZglaszajacego: long
+        - dane: DaneZgloszenia
+        - status: StatusZgloszenia = NOWE
+        - priorytet: Priorytet = NIEUSTALONY
+        - powodOdrzucenia: String [0..1]
+        - uzupelnienia: List<Uzupelnienie>
+        - przydzialy: List<Przydzial>
+        ~ Zgloszenie(id: long, czasUtworzenia: LocalDateTime, idZglaszajacego: long, dane: DaneZgloszenia)
+        + czyOtwarte(): boolean
+        + czyMaPriorytet(): boolean
+        + pobierzStatus(): StatusZgloszenia
+        + pobierzPowodOdrzucenia(): String [0..1]
+        + pobierzAktywneJednostki(): List<JednostkaRatunkowa>
+        ~ pobierzAktywnePrzydzialy(): List<Przydzial>
+        ~ dodajPrzydzial(przydzial: Przydzial): void
+        ~ dodajUzupelnienie(wpis: Uzupelnienie): void
+        ~ nadajPriorytet(priorytet: Priorytet): void
+        ~ potwierdzPrzybycie(): void
+        ~ zakoncz(): void
+        ~ odrzuc(powod: String): void
+    }
+
+    class DaneZgloszenia <<niemutowalne>> {
+        - adres: String
+        - rodzaj: RodzajZdarzenia
+        - opis: String
+        - ranni: InformacjaORannych
+        - liczbaPoszkodowanych: Integer [0..1]
+    }
+
+    class Uzupelnienie {
+        - tresc: String
+        - czasDodania: LocalDateTime
+        ~ Uzupelnienie(tresc: String, czasDodania: LocalDateTime)
+    }
+
+    ' Przydział jest aktywny do chwili wpisania czasu zwolnienia.
+    class Przydzial {
+        - jednostka: JednostkaRatunkowa
+        - czasPrzydzielenia: LocalDateTime
+        - czasZwolnienia: LocalDateTime [0..1]
+        ~ Przydzial(jednostka: JednostkaRatunkowa, czasPrzydzielenia: LocalDateTime)
+        + czyAktywny(): boolean
+        + pobierzJednostke(): JednostkaRatunkowa
+        ~ zakoncz(czasZwolnienia: LocalDateTime): void
+    }
+
+    ' UC14 zmienia tylko DOSTEPNA na NIEDOSTEPNA lub odwrotnie.
+    class JednostkaRatunkowa {
+        - id: long
+        - oznaczenie: String
+        - typ: TypJednostki
+        - stan: StanJednostki = DOSTEPNA
+        + pobierzStan(): StanJednostki
+        ~ oznaczJakoZajeta(): void
+        ~ zwolnij(): void
+        ~ zmienDostepnosc(dostepna: boolean): void
+    }
+
+    note right of SystemDyspozytorski
+        Zgłaszający widzi tylko własne zgłoszenia.
+        Dyspozytor widzi wszystkie i zarządza jednostkami.
+        System sprawdza uprawnienia przed każdą operacją.
+        Po udanej zmianie powiadamia aktywny panel.
+        Przy wylogowaniu panel przestaje obserwować model.
+    end note
+
+    note right of Zgloszenie
+        UC8 wymaga otwartego zgłoszenia z priorytetem
+        oraz dostępnej jednostki (UC9).
+        Pierwszy przydział zmienia NOWE na W_REALIZACJI.
+        Jednostka ma najwyżej jeden aktywny przydział.
+        UC15 kończy wybrany przydział i zwalnia jednostkę.
+        UC11 zwalnia wszystkie pozostałe i zamyka zgłoszenie.
+    end note
+
+}
+
+package "Typy wyliczeniowe modelu" as Typy #FFF9ED {
+    enum Rola {
+        ZGLASZAJACY
+        DYSPOZYTOR
+    }
+    enum StatusZgloszenia {
+        NOWE
+        W_REALIZACJI
+        NA_MIEJSCU
+        ZAKONCZONE
+        ODRZUCONE
+    }
+    enum Priorytet {
+        NIEUSTALONY
+        NISKI
+        SREDNI
+        WYSOKI
+        KRYTYCZNY
+    }
+    enum RodzajZdarzenia {
+        WYPADEK_DROGOWY
+        POZAR
+        ZAGROZENIE_ZDROWIA_LUB_ZYCIA
+        PRZESTEPSTWO
+        ZAGROZENIE_TECHNICZNE
+        INNE
+    }
+    enum InformacjaORannych {
+        TAK
+        NIE
+        NIE_WIADOMO
+    }
+    ' RADIOWOZ reprezentuje Policję.
+    enum TypJednostki {
+        KARETKA
+        RADIOWOZ
+        WOZ_STRAZACKI
+    }
+    enum StanJednostki {
+        DOSTEPNA
+        ZAJETA
+        NIEDOSTEPNA
+    }
+}
+
+KontrolerLogowania --> "1" SystemDyspozytorski
+KontrolerZgloszen --> "1" SystemDyspozytorski
+KontrolerDyspozytora --> "1" SystemDyspozytorski
+KontrolerZgloszen ..|> Obserwator
+KontrolerDyspozytora ..|> Obserwator
+SystemDyspozytorski "1" --> "0..*" Obserwator : powiadamia
+SystemDyspozytorski "1" -left-> "1" RejestrUzytkownikow
+RejestrUzytkownikow "1" --> "0..*" Uzytkownik
+SystemDyspozytorski "1" --> "0..*" Zgloszenie
+SystemDyspozytorski "1" --> "0..*" JednostkaRatunkowa
+Uzytkownik "1" -right- "0..*" Zgloszenie : zgłasza
+Zgloszenie "1" *-- "1" DaneZgloszenia
+Zgloszenie "1" *-- "0..*" Uzupelnienie
+Zgloszenie "1" *-- "0..*" Przydzial
+Przydzial "0..*" -right-> "1" JednostkaRatunkowa
+
+' Poniższe niewidoczne połączenia służą wyłącznie do rozmieszczenia elementów.
+DaneZgloszenia -[hidden]right-> Uzupelnienie
+Uzupelnienie -[hidden]right-> Przydzial
+DaneZgloszenia -[hidden]down-> Rola
+Przydzial -[hidden]down-> TypJednostki
+JednostkaRatunkowa -[hidden]down-> StanJednostki
+Rola -[hidden]right-> StatusZgloszenia
+StatusZgloszenia -[hidden]right-> Priorytet
+Priorytet -[hidden]right-> RodzajZdarzenia
+RodzajZdarzenia -[hidden]right-> InformacjaORannych
+InformacjaORannych -[hidden]right-> TypJednostki
+TypJednostki -[hidden]right-> StanJednostki
+@enduml
